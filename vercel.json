@@ -1,0 +1,23 @@
+{
+  "framework": null,
+  "installCommand": "corepack yarn install --immutable",
+  "buildCommand": "corepack yarn build",
+  "outputDirectory": "build",
+  "rewrites": [
+    {
+      "source": "/sicpjs/:section",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/playground",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/sicpjs/index",
+      "permanent": false
+    }
+  ]
+}
