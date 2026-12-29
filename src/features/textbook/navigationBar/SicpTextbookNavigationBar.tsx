@@ -1,5 +1,5 @@
 import type { TreeNodeInfo } from '@blueprintjs/core';
-import { Alignment, Drawer, Navbar, NavbarGroup, Position } from '@blueprintjs/core';
+import { Alignment, Classes, Drawer, Navbar, NavbarGroup, Position } from '@blueprintjs/core';
 import { IconNames } from '@blueprintjs/icons';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -96,13 +96,13 @@ function SicpTextbookNavigationBar({
       <Navbar className="SicpNavigationBar secondary-navbar">
         <NavbarGroup align={Alignment.START}>{tocButton}</NavbarGroup>
         <NavbarGroup align={Alignment.END}>{[prevButton, nextButton]}</NavbarGroup>
-        <NavbarGroup align={Alignment.CENTER}>
+        <div className={Classes.NAVBAR_GROUP}>
           <SearchAutocomplete
             queryKey={queryKey}
             fetchSearchData={fetchSearchData}
             onNavigate={handleNavigation}
           />
-        </NavbarGroup>
+        </div>
       </Navbar>
       <Drawer {...drawerProps} className="sicp-toc-drawer">
         {tocError ? (
