@@ -1,4 +1,4 @@
-import { ButtonGroup, Classes, Intent, Popover, Tooltip } from '@blueprintjs/core';
+import { ButtonGroup, Classes, Intent, PopoverNext, Tooltip } from '@blueprintjs/core';
 import { IconNames } from '@blueprintjs/icons';
 import { useResponsive } from 'src/commons/hooks/useResponsive';
 
@@ -67,7 +67,7 @@ function ControlBarGoogleDriveButtons(props: Props) {
 
   return (
     <Tooltip content={tooltipContent} disabled={tooltipContent === undefined}>
-      <Popover
+      <PopoverNext
         autoFocus={false}
         content={
           <div>
@@ -84,7 +84,7 @@ function ControlBarGoogleDriveButtons(props: Props) {
         disabled={props.isFolderModeEnabled}
       >
         {mainButton}
-      </Popover>
+      </PopoverNext>
     </Tooltip>
   );
 }

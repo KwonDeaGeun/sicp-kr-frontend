@@ -1,6 +1,6 @@
 import {
   NonIdealState,
-  Popover,
+  PopoverNext,
   Position,
   Spinner,
   SpinnerSize,
@@ -101,7 +101,7 @@ function ControlBarShareButton({
   }
 
   return (
-    <Popover
+    <PopoverNext
       popoverClassName="Popover-share"
       inheritDarkTheme={false}
       content={content}
@@ -111,7 +111,7 @@ function ControlBarShareButton({
       <Tooltip content="Get shareable link (Ctrl/Cmd-Shift-S)" placement={Position.TOP}>
         <ControlButton label="Share" icon={IconNames.SHARE} onClick={toggleButton} />
       </Tooltip>
-    </Popover>
+    </PopoverNext>
   );
 }
 
