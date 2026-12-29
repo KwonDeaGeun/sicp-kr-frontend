@@ -104,8 +104,8 @@ export default defineConfig({
       config.plugins = [
         ...config.plugins,
         // `ace-builds/esm-resolver` (see src/commons/editor/ace/loadAceModules.ts) lets Ace load any
-        // of its modes on demand. Leave out what Source Academy does not use: web workers (5.5 MB;
-        // the editor does not run them) and snippet files.
+        // of its modes on demand. Keep workers and snippets out of the dynamic imports.
+        // The JavaScript worker is copied as a standalone asset below.
         new rspack.IgnorePlugin({
           resourceRegExp: /^\.\/src-noconflict\/(worker-|snippets\/)/,
           contextRegExp: /ace-builds$/,
@@ -131,6 +131,13 @@ export default defineConfig({
     favicon: './public/icons/favicon.ico',
   },
   output: {
+    // Ace resolves the JavaScript syntax worker relative to its JS bundle.
+    copy: [
+      {
+        from: 'node_modules/ace-builds/src-min-noconflict/worker-javascript.js',
+        to: 'static/js/worker-javascript.js',
+      },
+    ],
     distPath: {
       root: './build',
     },
