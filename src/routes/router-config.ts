@@ -23,6 +23,7 @@ export const selectTextbookLanguageMiddleware =
   };
 
 const commonRoutes: RouteObject = {
+  HydrateFallback: () => null,
   lazy: RootLayout,
   children: [
     ...createRoutes({
@@ -49,6 +50,7 @@ const commonRoutes: RouteObject = {
 export const playgroundOnlyRouterConfig: RouteObject[] = [
   commonRoutes,
   {
+    HydrateFallback: () => null,
     lazy: RootLayout,
     children: [
       { index: true, loader: () => replace('/playground') },
@@ -72,6 +74,7 @@ const loginRoutes: RouteObject[] = [
     children: [{ index: true, lazy: () => import('./nus-login') }],
   },
   {
+    HydrateFallback: () => null,
     lazy: RootLayout,
     children: [
       { path: 'login/vscode_callback', lazy: () => import('./login/vscode-callback') },
@@ -133,6 +136,7 @@ export const getFullAcademyRouterConfig = ({
     commonRoutes,
     ...loginRoutes,
     {
+      HydrateFallback: () => null,
       lazy: RootLayout,
       children: [
         {
