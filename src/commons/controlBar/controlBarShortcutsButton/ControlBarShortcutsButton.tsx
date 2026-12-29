@@ -1,4 +1,4 @@
-import { HTMLTable, Popover, Position, Tooltip } from '@blueprintjs/core';
+import { HTMLTable, PopoverNext, Position, Tooltip } from '@blueprintjs/core';
 import { IconNames } from '@blueprintjs/icons';
 
 import { useIsMac, useShortcutRows } from '../../editor/languageEditorCommands';
@@ -29,11 +29,11 @@ function ControlBarShortcutsButton({ withShare = false }: Props) {
   );
 
   return (
-    <Popover content={content} inheritDarkTheme={false}>
+    <PopoverNext content={content} inheritDarkTheme={false}>
       <Tooltip content="Keyboard shortcuts of the editor" placement={Position.TOP}>
         <ControlButton label="Shortcuts" icon={IconNames.KEY_COMMAND} />
       </Tooltip>
-    </Popover>
+    </PopoverNext>
   );
 }
 
