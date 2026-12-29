@@ -1,4 +1,4 @@
-import { Menu, MenuItem, Popover, Position } from '@blueprintjs/core';
+import { Menu, MenuItem, PopoverNext, Position } from '@blueprintjs/core';
 import { IconNames } from '@blueprintjs/icons';
 import { useState } from 'react';
 import { useAppDispatch } from 'src/commons/hooks/useAppDispatch';
@@ -73,9 +73,9 @@ function Dropdown() {
 
   return (
     <>
-      <Popover content={menu} inheritDarkTheme={false} placement={Position.BOTTOM}>
+      <PopoverNext content={menu} inheritDarkTheme={false} placement={Position.BOTTOM}>
         <ControlButton icon={IconNames.CARET_DOWN} />
-      </Popover>
+      </PopoverNext>
       <DropdownSettings isOpen={isSettingsOpen} onClose={toggleSettingsOpen} />
       <DropdownAbout isOpen={isAboutOpen} onClose={toggleAboutOpen} />
       <DropdownHelp isOpen={isHelpOpen} onClose={toggleHelpOpen} />
