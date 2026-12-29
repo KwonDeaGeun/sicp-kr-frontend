@@ -1,4 +1,11 @@
-import { Button, Menu, MenuItem, Popover } from '@blueprintjs/core';
+import {
+  Button,
+  Menu,
+  MenuItem,
+  type Popover,
+  PopoverNext,
+  popoverPropsToNextProps,
+} from '@blueprintjs/core';
 
 type OptionType = { value: any; label: string };
 type Props<T extends OptionType> = {
@@ -26,8 +33,8 @@ function SimpleDropdown<T extends OptionType>({
   };
 
   return (
-    <Popover
-      {...popoverProps}
+    <PopoverNext
+      {...popoverPropsToNextProps(popoverProps)}
       interactionKind="click"
       content={
         <Menu>
@@ -38,7 +45,7 @@ function SimpleDropdown<T extends OptionType>({
       }
     >
       <Button {...buttonProps}>{buttonLabel()}</Button>
-    </Popover>
+    </PopoverNext>
   );
 }
 
